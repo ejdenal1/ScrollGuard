@@ -35,6 +35,8 @@ androidx-compose-material-icons-extended = { group = "androidx.compose.material"
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+# Robolectric's Android framework jar for SDK 35; bump together with `robolectric` above.
+robolectric-android-all = { group = "org.robolectric", name = "android-all-instrumented", version = "15-robolectric-12650502-i7" }
 okhttp-mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "mockwebserver" }
 okhttp-tls = { group = "com.squareup.okhttp3", name = "okhttp-tls", version.ref = "mockwebserver" }
 
