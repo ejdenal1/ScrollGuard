@@ -21,10 +21,18 @@ sealed interface ClientMode {
 }
 
 sealed interface NavigationAction {
-    /** Navigate the WebView to [url] (cancelling whatever it was about to load). */
-    data class Load(val url: String, val script: ContentScript?, val notice: Notice? = null) : NavigationAction
+    /**
+     * Navigate the WebView to [url] (cancelling whatever it was about to load). With [replace] the
+     * current history entry is swapped out, so Back never returns to the page we just blocked.
+     */
+    data class Load(
+        val url: String,
+        val script: ContentScript?,
+        val notice: Notice? = null,
+        val replace: Boolean = false,
+    ) : NavigationAction
 
-    /** Let the WebView continue; inject [script] once the page is ready. */
+    /** Let the WebView continue; inject [script] (if any) once the page is ready. */
     data class Allow(val script: ContentScript?) : NavigationAction
 
     /** Stay on the current page. */
@@ -80,7 +88,7 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
                 mode = ClientMode.Feed(d.surface)
                 NavigationAction.Allow(currentScript())
             }
-            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(currentScript())
+            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(authPageScript())
             is UrlRouteDecision.RedirectFeed -> guardedFeedLoad(
                 target = d.targetUrl,
                 surface = d.surface,
@@ -110,6 +118,7 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
                 surface = d.surface,
                 notice = Notice.SURFACE_BLOCKED,
                 onLoop = { NavigationAction.Ignore },
+                replace = true,
             )
             is UrlRouteDecision.AllowSingleReel -> spaSingle(PlatformSurface.INSTAGRAM, d.shortcode, d.url)
             is UrlRouteDecision.AllowSingleShort -> spaSingle(PlatformSurface.YOUTUBE, d.videoId, d.url)
@@ -118,7 +127,14 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
             is UrlRouteDecision.AllowFeed -> spaFeed(d.url, d.surface)
             // Sites rewrite their own URLs (e.g. dropping ?variant=following); redirecting here loops.
             is UrlRouteDecision.RedirectFeed -> spaFeed(d.targetUrl, d.surface)
-            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(currentScript())
+            // The single-player script locks scrolling; a login/consent page must not keep it.
+            is UrlRouteDecision.AllowAuthOrAsset -> if (mode is ClientMode.Single) {
+                guarded(d.url, onLoop = { NavigationAction.Ignore }) {
+                    NavigationAction.Load(d.url, null, replace = true)
+                }
+            } else {
+                NavigationAction.Allow(currentScript())
+            }
             is UrlRouteDecision.UnwrapRedirect,
             is UrlRouteDecision.ExternalUrl -> NavigationAction.Ignore
         }
@@ -134,6 +150,7 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
                 surface = d.surface,
                 notice = Notice.SURFACE_BLOCKED,
                 onLoop = { NavigationAction.Ignore },
+                replace = true,
             )
             is UrlRouteDecision.AllowSingleReel -> syncSingle(PlatformSurface.INSTAGRAM, d.shortcode, d.url)
             is UrlRouteDecision.AllowSingleShort -> syncSingle(PlatformSurface.YOUTUBE, d.videoId, d.url)
@@ -145,7 +162,7 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
                 mode = ClientMode.Feed(d.surface)
                 NavigationAction.Allow(currentScript())
             }
-            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(currentScript())
+            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(authPageScript())
             is UrlRouteDecision.UnwrapRedirect,
             is UrlRouteDecision.ExternalUrl -> NavigationAction.Ignore
         }
@@ -193,7 +210,12 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
         if (current is ClientMode.Single) {
             if (current.itemId == itemId) return NavigationAction.Allow(currentScript())
             return guarded(current.url, onLoop = { NavigationAction.Ignore }) {
-                NavigationAction.Load(current.url, singleScript(current.surface), Notice.ONE_ITEM_AT_A_TIME)
+                NavigationAction.Load(
+                    url = current.url,
+                    script = singleScript(current.surface),
+                    notice = Notice.ONE_ITEM_AT_A_TIME,
+                    replace = true,
+                )
             }
         }
         mode = ClientMode.Single(surface, itemId, url)
@@ -205,7 +227,7 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
         mode = ClientMode.Feed(surface)
         if (!leavingSingle) return NavigationAction.Allow(currentScript())
         return guarded(url, onLoop = { NavigationAction.Allow(currentScript()) }) {
-            NavigationAction.Load(url, currentScript())
+            NavigationAction.Load(url, currentScript(), replace = true)
         }
     }
 
@@ -217,9 +239,14 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
         return NavigationAction.Allow(currentScript())
     }
 
-    private fun loadFeed(url: String, surface: PlatformSurface, notice: Notice?): NavigationAction {
+    private fun loadFeed(
+        url: String,
+        surface: PlatformSurface,
+        notice: Notice?,
+        replace: Boolean = false,
+    ): NavigationAction {
         mode = ClientMode.Feed(surface)
-        return NavigationAction.Load(url, currentScript(), notice)
+        return NavigationAction.Load(url, currentScript(), notice, replace)
     }
 
     private fun guardedFeedLoad(
@@ -227,7 +254,12 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
         surface: PlatformSurface,
         notice: Notice?,
         onLoop: () -> NavigationAction,
-    ): NavigationAction = guarded(target, onLoop) { loadFeed(target, surface, notice) }
+        replace: Boolean = false,
+    ): NavigationAction = guarded(target, onLoop) { loadFeed(target, surface, notice, replace) }
+
+    /** Login/consent/challenge pages: no single-player lock, but feed hiding is harmless. */
+    private fun authPageScript(): ContentScript? =
+        if (mode is ClientMode.Single) null else currentScript()
 
     /** Runs [load] unless we already redirected to [target] [LOOP_LIMIT] times within [LOOP_WINDOW_MS]. */
     private fun guarded(target: String, onLoop: () -> NavigationAction, load: () -> NavigationAction): NavigationAction {

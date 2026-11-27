@@ -4,6 +4,10 @@ import android.app.Application
 import android.content.Intent
 import android.net.Uri
 import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -48,6 +52,35 @@ class WebClientActivityTest {
         ).use {
             composeRule.onNodeWithText("Single video").assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun `renderer crash closes the client instead of the app`() {
+        val activity = Robolectric.buildActivity(
+            WebClientActivity::class.java,
+            WebClientActivity.intent(context, "https://www.instagram.com/reel/ABC123/"),
+        ).setup().get()
+        shadowOf(Looper.getMainLooper()).idle()
+        val webView = findWebView(activity.window.decorView)
+            ?: throw AssertionError("WebView not found in the activity")
+        val client = shadowOf(webView).webViewClient
+        val handled = client.onRenderProcessGone(
+            webView,
+            object : RenderProcessGoneDetail() {
+                override fun didCrash() = true
+                override fun rendererPriorityAtExit() = 0
+            },
+        )
+        assertTrue(handled)
+        assertTrue(activity.isFinishing)
+    }
+
+    private fun findWebView(view: View): WebView? {
+        if (view is WebView) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) findWebView(view.getChildAt(i))?.let { return it }
+        }
+        return null
     }
 
     @Test

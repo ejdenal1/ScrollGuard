@@ -20,7 +20,7 @@
     <string name="status_active">Aktif</string>
     <string name="status_off">Kapalı</string>
     <string name="guard_enable">Erişilebilirlik ayarlarından aç</string>
-    <string name="guard_restricted_hint">APK\'yı GitHub\'dan mı yükledin? Android 13+ için önce Uygulama bilgisi → ⋮ → Kısıtlı ayarlara izin ver.</string>
+    <string name="guard_restricted_hint">APK\'yı GitHub\'dan mı yükledin? Android 13+\'ta anahtar \"Kısıtlanmış ayar\" uyarısıyla gri görünebilir. O zaman Uygulama bilgisi → ⋮ → Kısıtlanmış ayarlara izin ver\'e dokun ve korumayı tekrar aç.</string>
     <string name="open_app_info">Uygulama bilgisini aç</string>
     <string name="toggle_instagram">Instagram Reels\'i engelle</string>
     <string name="toggle_youtube">YouTube Shorts\'u engelle</string>

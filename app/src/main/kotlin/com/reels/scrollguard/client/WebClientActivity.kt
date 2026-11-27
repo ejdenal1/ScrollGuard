@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -26,8 +27,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -59,6 +62,7 @@ import com.reels.scrollguard.R
 import com.reels.scrollguard.guard.ui.ScrollGuardTheme
 import com.reels.scrollguard.guard.ui.SuggestionCard
 import com.reels.scrollguard.policy.ClientMode
+import com.reels.scrollguard.policy.ContentScript
 import com.reels.scrollguard.policy.ContentRuleScripts
 import com.reels.scrollguard.policy.LaunchUrlResolver
 import com.reels.scrollguard.policy.NavigationAction
@@ -68,6 +72,7 @@ import com.reels.scrollguard.policy.ProductiveActivity
 import com.reels.scrollguard.policy.SuggestionRepository
 import com.reels.scrollguard.policy.WebClientNavigator
 import com.reels.scrollguard.policy.scriptSource
+import org.json.JSONObject
 
 /**
  * Scroll-free WebView client for instagram.com and m.youtube.com. Every navigation goes through
@@ -78,6 +83,10 @@ class WebClientActivity : ComponentActivity() {
     private val navigator = WebClientNavigator()
     private val suggestions = SuggestionRepository()
     private lateinit var webView: WebView
+    private var webViewDestroyed = false
+
+    /** Script for the page currently shown (null on login/consent pages in single mode). */
+    private var pageScript: ContentScript? = null
 
     private var mode by mutableStateOf<ClientMode?>(null)
     private var endedSuggestion by mutableStateOf<ProductiveActivity?>(null)
@@ -136,11 +145,15 @@ class WebClientActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        if (::webView.isInitialized) {
-            (webView.parent as? ViewGroup)?.removeView(webView)
-            webView.destroy()
-        }
+        if (::webView.isInitialized) destroyWebView()
         super.onDestroy()
+    }
+
+    private fun destroyWebView() {
+        if (webViewDestroyed) return
+        webViewDestroyed = true
+        (webView.parent as? ViewGroup)?.removeView(webView)
+        webView.destroy()
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -183,7 +196,15 @@ class WebClientActivity : ComponentActivity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                injectCurrentScript()
+                injectPageScript()
+            }
+
+            // A crashed or killed renderer would otherwise take the whole process down,
+            // including the accessibility guard.
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                destroyWebView()
+                finish()
+                return true
             }
         }
         webChromeClient = object : WebChromeClient() {
@@ -198,13 +219,23 @@ class WebClientActivity : ComponentActivity() {
     }
 
     private fun perform(action: NavigationAction) {
+        if (webViewDestroyed) return
         when (action) {
             is NavigationAction.Load -> {
                 endedSuggestion = null
-                webView.loadUrl(action.url)
+                pageScript = action.script
+                if (action.replace) {
+                    // Swap the current history entry so Back never lands on the blocked page.
+                    webView.evaluateJavascript("location.replace(${JSONObject.quote(action.url)})", null)
+                } else {
+                    webView.loadUrl(action.url)
+                }
                 showNotice(action.notice)
             }
-            is NavigationAction.Allow -> injectCurrentScript()
+            is NavigationAction.Allow -> {
+                pageScript = action.script
+                injectPageScript()
+            }
             is NavigationAction.Cancel -> showNotice(action.notice)
             is NavigationAction.OpenExternal -> openExternal(action.url)
             NavigationAction.Ignore -> Unit
@@ -212,8 +243,9 @@ class WebClientActivity : ComponentActivity() {
         mode = navigator.mode
     }
 
-    private fun injectCurrentScript() {
-        val script = navigator.currentScript() ?: return
+    private fun injectPageScript() {
+        if (webViewDestroyed) return
+        val script = pageScript ?: return
         webView.evaluateJavascript(scriptSource(script), null)
     }
 
@@ -330,6 +362,8 @@ private fun ClientScreen(
         Box(
             modifier = Modifier
                 .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding()
                 .fillMaxSize(),
         ) {
             AndroidView(

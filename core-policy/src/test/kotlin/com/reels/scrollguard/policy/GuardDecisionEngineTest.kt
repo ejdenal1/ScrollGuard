@@ -2,6 +2,8 @@ package com.reels.scrollguard.policy
 
 import com.reels.scrollguard.policy.OfficialScreenClassification.ALLOWED
 import com.reels.scrollguard.policy.OfficialScreenClassification.INSTAGRAM_REELS_PLAYER
+import com.reels.scrollguard.policy.OfficialScreenClassification.INSTAGRAM_REELS_TAB_OR_FEED
+import com.reels.scrollguard.policy.OfficialScreenClassification.YOUTUBE_SHORTS_PLAYER
 import com.reels.scrollguard.policy.OfficialScreenClassification.YOUTUBE_SHORTS_TAB_OR_FEED
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -26,11 +28,19 @@ class GuardDecisionEngineTest {
     }
 
     @Test
-    fun `youtube shorts tab blocks as youtube surface`() {
+    fun `youtube shorts player blocks as youtube surface`() {
         assertEquals(
-            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_TAB_OR_FEED),
-            GuardDecisionEngine().decide(yt, YOUTUBE_SHORTS_TAB_OR_FEED, on, 0),
+            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_PLAYER),
+            GuardDecisionEngine().decide(yt, YOUTUBE_SHORTS_PLAYER, on, 0),
         )
+    }
+
+    @Test
+    fun `tab or feed matches alone never block`() {
+        // A Shorts shelf on YouTube Home or a Reels grid on a profile must not trigger Back.
+        val engine = GuardDecisionEngine()
+        assertEquals(GuardDecision.None, engine.decide(yt, YOUTUBE_SHORTS_TAB_OR_FEED, on, 0))
+        assertEquals(GuardDecision.None, engine.decide(ig, INSTAGRAM_REELS_TAB_OR_FEED, on, 0))
     }
 
     @Test
@@ -39,8 +49,8 @@ class GuardDecisionEngineTest {
         val igOff = GuardSettings(instagramEnabled = false, youtubeEnabled = true)
         assertEquals(GuardDecision.None, engine.decide(ig, INSTAGRAM_REELS_PLAYER, igOff, 0))
         assertEquals(
-            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_TAB_OR_FEED),
-            engine.decide(yt, YOUTUBE_SHORTS_TAB_OR_FEED, igOff, 0),
+            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_PLAYER),
+            engine.decide(yt, YOUTUBE_SHORTS_PLAYER, igOff, 0),
         )
     }
 
@@ -61,8 +71,8 @@ class GuardDecisionEngineTest {
             engine.decide(ig, INSTAGRAM_REELS_PLAYER, on, 0),
         )
         assertEquals(
-            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_TAB_OR_FEED),
-            engine.decide(yt, YOUTUBE_SHORTS_TAB_OR_FEED, on, 500),
+            GuardDecision.Block(PlatformSurface.YOUTUBE, YOUTUBE_SHORTS_PLAYER),
+            engine.decide(yt, YOUTUBE_SHORTS_PLAYER, on, 500),
         )
     }
 }

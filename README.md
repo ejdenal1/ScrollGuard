@@ -16,9 +16,11 @@ you toward something better than the next swipe: a stretch, a walk, a page of a 
 
 ## Features
 
-- **Guard inside the official apps.** An accessibility service spots the Reels tab/player
-  in Instagram and the Shorts tab/player in YouTube, presses **Back** and shows an activity
-  suggestion. A cooldown keeps it from pressing Back over and over.
+- **Guard inside the official apps.** An accessibility service spots the full-screen Reels
+  player in Instagram and the Shorts player in YouTube (which is also what their Reels/Shorts
+  tabs show), presses **Back** and shows an activity suggestion. Shorts shelves on YouTube Home
+  and Reels grids on profiles are left alone, and a cooldown keeps it from pressing Back over
+  and over.
 - **Clean browser.** A built-in WebView for instagram.com and m.youtube.com that:
   - keeps Instagram on the **Following** feed and YouTube on **Subscriptions**,
   - hides Reels, Explore and Shorts links, shelves and tabs,
@@ -29,7 +31,8 @@ you toward something better than the next swipe: a stretch, a walk, a page of a 
   **Share → ScrollGuard**, or paste a link on the home screen.
 - **Setup & diagnostics screen** with live status, one-tap shortcuts to the right system
   settings, per-app toggles, a "blocked today" counter and test buttons.
-- **18 built-in activity suggestions** in 6 categories, never the same one twice in a row.
+- **18 built-in activity suggestions** in 6 categories, shuffled so the same few don't keep
+  coming back.
 - **English and Turkish**, light and dark theme (Material You colors on Android 12+).
 - **Private by design:** no accounts, no analytics, no network calls of its own. Screen
   content is read on the device only to classify it.
@@ -42,10 +45,10 @@ you toward something better than the next swipe: a stretch, a walk, a page of a 
 
 | Step | What to do |
 | --- | --- |
-| Allow restricted settings (Android 13+) | Sideloaded apps can't use accessibility until you allow it: **App info → ⋮ → Allow restricted settings**. The "Open App info" button takes you there. |
 | Turn on the guard | **Turn on in Accessibility settings** → *ScrollGuard Reels & Shorts Guard* → on. |
+| If it says "Restricted setting" (Android 13+) | Apps installed from outside the Play Store need one extra step: **App info → ⋮ → Allow restricted settings** (the "Open App info" button takes you there), then turn the guard on again. The ⋮ option only appears after you have tried once. |
 | Open links in ScrollGuard (optional) | First turn off **Open supported links** for the Instagram and YouTube apps (buttons on the screen), then in **ScrollGuard link settings** add all links. |
-| Share instead (no setup) | In Instagram/YouTube tap **Share → ScrollGuard** on any Reel or Short. |
+| Share instead (no setup) | Got a link in WhatsApp, Telegram, a browser…? **Share → ScrollGuard**, or paste it on the home screen. For a Reel sent in Instagram DMs, open **Instagram · Following** in ScrollGuard, go to your messages and tap the Reel there (the guard keeps the official app's player closed). |
 
 Requires Android 10 (API 29) or newer.
 
@@ -104,7 +107,7 @@ flowchart LR
   its user agent to get around this.
 - Screen detection in the official apps relies on view ids and labels, which Instagram and
   YouTube can change in an update. A Reel opened inside an Instagram DM is also blocked by the
-  guard; share it to ScrollGuard to watch it.
+  guard; open your messages in ScrollGuard's clean browser and tap it there instead.
 - Tests run on the JVM (JUnit + Robolectric). There is no on-device test suite yet; see the
   manual checklist below.
 
@@ -117,6 +120,11 @@ flowchart LR
 - [ ] Share a Reel to ScrollGuard → it plays once, swiping shows "Swiping is off here", and a
       suggestion card appears at the end.
 - [ ] Back from a profile opened from a single Reel → still no swiping into other Reels.
+- [ ] YouTube Home with a Shorts shelf, and a friend's Instagram profile, are **not** kicked out.
+- [ ] Clean browser: channel → Shorts tab → lands on Subscriptions, and Back goes to the
+      channel, not to the blocked page.
+- [ ] A shared Short in the EU: the consent page scrolls and its buttons work.
+- [ ] Instagram login in the clean browser: the keyboard doesn't cover the fields.
 
 ## Build from source
 
@@ -160,7 +168,8 @@ bir sonraki kaydırma yerine daha iyi bir şey önerir: esneme, yürüyüş, bir
 ### Özellikler
 
 - **Resmi uygulamalarda koruma:** Erişilebilirlik servisi Instagram'da Reels, YouTube'da Shorts
-  ekranını algılayınca **geri** tuşuna basar ve bir aktivite önerisi gösterir.
+  oynatıcısını algılayınca **geri** tuşuna basar ve bir aktivite önerisi gösterir. YouTube ana
+  sayfasındaki Shorts rafına ve profillerdeki Reels ızgarasına dokunmaz.
 - **Temiz tarayıcı:** Instagram'ı **Takip edilenler**, YouTube'u **Abonelikler** akışında tutar.
   Reels, Keşfet ve Shorts'u gizler. Paylaşılan tek bir Reel/Short'u kaydırmadan ve tekrar
   başlatmadan oynatır, bitince öneri kartı gösterir.
@@ -174,12 +183,13 @@ bir sonraki kaydırma yerine daha iyi bir şey önerir: esneme, yürüyüş, bir
 
 1. [Son sürümden](https://github.com/ejdenal1/ScrollGuard/releases/latest) `ScrollGuard-v1.0.0.apk`
    dosyasını indirip telefonunda aç.
-2. **Android 13+:** Uygulama bilgisi → ⋮ → **Kısıtlı ayarlara izin ver** (GitHub'dan yüklenen
-   uygulamalarda erişilebilirlik için gerekli).
-3. Uygulamada **Erişilebilirlik ayarlarından aç** → *ScrollGuard Reels ve Shorts Koruması* → aç.
+2. Uygulamada **Erişilebilirlik ayarlarından aç** → *ScrollGuard Reels ve Shorts Koruması* → aç.
+3. **Android 13+:** "Kısıtlanmış ayar" uyarısı çıkarsa Uygulama bilgisi → ⋮ → **Kısıtlanmış
+   ayarlara izin ver**'e dokun ve korumayı tekrar aç (⋮ seçeneği ilk denemeden sonra görünür).
 4. (İsteğe bağlı) Instagram ve YouTube uygulamalarında **Desteklenen linkleri aç** ayarını kapat,
    sonra **ScrollGuard link ayarları**'ndan tüm linkleri ekle. Ya da hiç ayar yapmadan
-   **Paylaş → ScrollGuard** kullan.
+   WhatsApp, Telegram gibi uygulamalardan **Paylaş → ScrollGuard** kullan. Instagram DM'lerinde
+   gelen bir Reel için ScrollGuard'da **Instagram · Takip edilenler**'i açıp mesajlarından dokun.
 
 ### Bilinen sınırlamalar
 

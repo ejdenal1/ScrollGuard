@@ -44,12 +44,17 @@ class GuardDecisionEngine(private val cooldownMs: Long = 2_000L) {
         return GuardDecision.Block(surface, classification)
     }
 
+    /**
+     * Only the full-screen player is blocked. TAB_OR_FEED also matches a Shorts shelf on YouTube
+     * Home or a Reels grid on a profile, and pressing Back there would throw the user out of the
+     * app. The Reels/Shorts tab always shows the player, so it is still caught.
+     */
     private fun surfaceOf(classification: OfficialScreenClassification): PlatformSurface? =
         when (classification) {
-            OfficialScreenClassification.ALLOWED -> null
-            OfficialScreenClassification.INSTAGRAM_REELS_TAB_OR_FEED,
             OfficialScreenClassification.INSTAGRAM_REELS_PLAYER -> PlatformSurface.INSTAGRAM
-            OfficialScreenClassification.YOUTUBE_SHORTS_TAB_OR_FEED,
             OfficialScreenClassification.YOUTUBE_SHORTS_PLAYER -> PlatformSurface.YOUTUBE
+            OfficialScreenClassification.ALLOWED,
+            OfficialScreenClassification.INSTAGRAM_REELS_TAB_OR_FEED,
+            OfficialScreenClassification.YOUTUBE_SHORTS_TAB_OR_FEED -> null
         }
 }

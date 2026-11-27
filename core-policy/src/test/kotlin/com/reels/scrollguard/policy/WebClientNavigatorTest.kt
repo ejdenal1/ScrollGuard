@@ -21,6 +21,7 @@ class WebClientNavigatorTest {
     private val following = UrlPolicyRouter.INSTAGRAM_FOLLOWING_URL
     private val subscriptions = UrlPolicyRouter.YOUTUBE_SUBSCRIPTIONS_URL
     private val reel = "https://www.instagram.com/reel/ABC123/"
+    private val consent = "https://consent.youtube.com/m?continue=https%3A%2F%2Fm.youtube.com%2Fshorts%2Fxyz789"
 
     @Test
     fun `start with single reel enters single mode and loads it`() {
@@ -83,7 +84,7 @@ class WebClientNavigatorTest {
     fun `spa route to another reel in single mode reloads original`() {
         nav.start(reel)
         assertEquals(
-            Load(reel, SINGLE_REEL, Notice.ONE_ITEM_AT_A_TIME),
+            Load(reel, SINGLE_REEL, Notice.ONE_ITEM_AT_A_TIME, replace = true),
             nav.onSpaRouteChanged("https://www.instagram.com/reel/OTHER9/"),
         )
     }
@@ -92,7 +93,7 @@ class WebClientNavigatorTest {
     fun `spa route to reels feed loads fallback`() {
         nav.start(following)
         assertEquals(
-            Load(following, INSTAGRAM_FEED, Notice.SURFACE_BLOCKED),
+            Load(following, INSTAGRAM_FEED, Notice.SURFACE_BLOCKED, replace = true),
             nav.onSpaRouteChanged("https://www.instagram.com/reels/"),
         )
     }
@@ -175,7 +176,7 @@ class WebClientNavigatorTest {
     fun `spa route leaving single item reloads the page as feed`() {
         nav.start(reel)
         assertEquals(
-            Load("https://www.instagram.com/someuser/", INSTAGRAM_FEED),
+            Load("https://www.instagram.com/someuser/", INSTAGRAM_FEED, replace = true),
             nav.onSpaRouteChanged("https://www.instagram.com/someuser/"),
         )
         assertEquals(ClientMode.Feed(PlatformSurface.INSTAGRAM), nav.mode)
@@ -199,9 +200,30 @@ class WebClientNavigatorTest {
     fun `page loaded on a blocked surface loads fallback`() {
         nav.start(following)
         assertEquals(
-            Load(following, INSTAGRAM_FEED, Notice.SURFACE_BLOCKED),
+            Load(following, INSTAGRAM_FEED, Notice.SURFACE_BLOCKED, replace = true),
             nav.onPageLoaded("https://www.instagram.com/reels/"),
         )
+    }
+
+    @Test
+    fun `auth page in single mode gets no script`() {
+        nav.start("https://youtube.com/shorts/xyz789")
+        assertEquals(Allow(null), nav.onMainFrameNavigation(consent))
+        assertEquals(ClientMode.Single(PlatformSurface.YOUTUBE, "xyz789", "https://youtube.com/shorts/xyz789"), nav.mode)
+    }
+
+    @Test
+    fun `page loaded on consent page in single mode gets no script`() {
+        nav.start("https://youtube.com/shorts/xyz789")
+        assertEquals(Allow(null), nav.onPageLoaded(consent))
+    }
+
+    @Test
+    fun `spa route to login in single mode reloads without script`() {
+        nav.start(reel)
+        val login = "https://www.instagram.com/accounts/login/?next=%2Freel%2FABC123%2F"
+        assertEquals(Load(login, null, replace = true), nav.onSpaRouteChanged(login))
+        assertTrue(nav.mode is ClientMode.Single)
     }
 
     @Test
