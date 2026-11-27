@@ -13,6 +13,42 @@
     <string name="prompt_close">Kapat</string>
     <string name="minutes_format">%1$d dk</string>
 
+    <!-- Kurulum ekranı -->
+    <string name="setup_title">ScrollGuard Kurulum ve Tanılama</string>
+    <string name="setup_tagline">Arkadaşlarının gönderdiğini izle, sonsuz akışı atla.</string>
+    <string name="guard_card_title">Resmi uygulamalarda koruma</string>
+    <string name="status_active">Aktif</string>
+    <string name="status_off">Kapalı</string>
+    <string name="guard_enable">Erişilebilirlik ayarlarından aç</string>
+    <string name="guard_restricted_hint">APK\'yı GitHub\'dan mı yükledin? Android 13+ için önce Uygulama bilgisi → ⋮ → Kısıtlı ayarlara izin ver.</string>
+    <string name="open_app_info">Uygulama bilgisini aç</string>
+    <string name="toggle_instagram">Instagram Reels\'i engelle</string>
+    <string name="toggle_youtube">YouTube Shorts\'u engelle</string>
+    <string name="links_card_title">Linkleri ScrollGuard\'da aç</string>
+    <string name="links_instagram">Instagram linkleri: %1$s</string>
+    <string name="links_youtube">YouTube linkleri: %1$s</string>
+    <string name="link_status_verified">Doğrulandı</string>
+    <string name="link_status_selected">Açık</string>
+    <string name="link_status_none">Kapalı</string>
+    <string name="link_status_disabled">Devre dışı</string>
+    <string name="link_status_unknown">Bilinmiyor</string>
+    <string name="links_hint">Önce Instagram ve YouTube uygulamalarında \"Desteklenen linkleri aç\" ayarını kapat, sonra linkleri ScrollGuard için ekle.</string>
+    <string name="links_open_ours">ScrollGuard link ayarları</string>
+    <string name="links_open_instagram">Instagram uygulaması link ayarları</string>
+    <string name="links_open_youtube">YouTube uygulaması link ayarları</string>
+    <string name="browser_card_title">Temiz tarayıcı</string>
+    <string name="browser_instagram">Instagram · Takip edilenler</string>
+    <string name="browser_youtube">YouTube · Abonelikler</string>
+    <string name="paste_label">Reel veya Short linki yapıştır</string>
+    <string name="paste_open">Aç</string>
+    <string name="stats_card_title">İlerlemen</string>
+    <string name="stats_today">Bugün engellenen: %1$d</string>
+    <string name="stats_total">Toplam: %1$d</string>
+    <string name="diag_title">Tanılama</string>
+    <string name="diag_reels">Reels engelini test et</string>
+    <string name="diag_shorts">Shorts engelini test et</string>
+    <string name="diag_prompt">Öneri ekranını test et</string>
+
     <!-- Kategoriler -->
     <string name="category_physical">Hareket</string>
     <string name="category_learning">Öğrenme</string>

@@ -3,6 +3,7 @@ package com.reels.scrollguard.app
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.reels.scrollguard.MainClientActivity
 import org.junit.Rule
@@ -22,8 +23,8 @@ class MainClientActivitySmokeTest {
     @Test
     fun setupGuardScreenRendersInsideMainClientActivity() {
         composeRule.onNodeWithText("ScrollGuard Setup & Diagnostics").assertIsDisplayed()
-        composeRule.onNodeWithText("Open Sample Reel").assertIsDisplayed()
-        composeRule.onNodeWithText("Open Sample Short").assertIsDisplayed()
-        composeRule.onNodeWithText("Test Suggestion Prompt").assertIsDisplayed()
+        composeRule.onNodeWithText("Test Reels block").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Test Shorts block").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Test Suggestion Prompt").performScrollTo().assertIsDisplayed()
     }
 }

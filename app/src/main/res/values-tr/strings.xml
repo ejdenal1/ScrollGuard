@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="toast_app_missing">Uygulama yüklü değil</string>
+    <string name="toast_no_link">Link bulunamadı</string>
+</resources>
