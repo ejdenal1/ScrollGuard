@@ -172,6 +172,39 @@ class WebClientNavigatorTest {
     }
 
     @Test
+    fun `spa route leaving single item reloads the page as feed`() {
+        nav.start(reel)
+        assertEquals(
+            Load("https://www.instagram.com/someuser/", INSTAGRAM_FEED),
+            nav.onSpaRouteChanged("https://www.instagram.com/someuser/"),
+        )
+        assertEquals(ClientMode.Feed(PlatformSurface.INSTAGRAM), nav.mode)
+    }
+
+    @Test
+    fun `page loaded via history into a reel enters single mode`() {
+        nav.start(following)
+        assertEquals(Allow(SINGLE_REEL), nav.onPageLoaded(reel))
+        assertEquals(ClientMode.Single(PlatformSurface.INSTAGRAM, "ABC123", reel), nav.mode)
+    }
+
+    @Test
+    fun `page loaded via history into a feed page leaves single mode without reload`() {
+        nav.start(reel)
+        assertEquals(Allow(INSTAGRAM_FEED), nav.onPageLoaded("https://www.instagram.com/someuser/"))
+        assertEquals(ClientMode.Feed(PlatformSurface.INSTAGRAM), nav.mode)
+    }
+
+    @Test
+    fun `page loaded on a blocked surface loads fallback`() {
+        nav.start(following)
+        assertEquals(
+            Load(following, INSTAGRAM_FEED, Notice.SURFACE_BLOCKED),
+            nav.onPageLoaded("https://www.instagram.com/reels/"),
+        )
+    }
+
+    @Test
     fun `script sources map to content rule scripts`() {
         assertEquals(ContentRuleScripts.instagramFeedScript(), scriptSource(INSTAGRAM_FEED))
         assertEquals(ContentRuleScripts.youtubeFeedScript(), scriptSource(YOUTUBE_FEED))

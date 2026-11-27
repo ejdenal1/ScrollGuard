@@ -113,11 +113,34 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
             )
             is UrlRouteDecision.AllowSingleReel -> spaSingle(PlatformSurface.INSTAGRAM, d.shortcode, d.url)
             is UrlRouteDecision.AllowSingleShort -> spaSingle(PlatformSurface.YOUTUBE, d.videoId, d.url)
+            // Leaving a single item in-page keeps the single-player script (no scrolling) alive,
+            // so reload the page as a feed page; otherwise just track the route.
+            is UrlRouteDecision.AllowFeed -> spaFeed(d.url, d.surface)
+            // Sites rewrite their own URLs (e.g. dropping ?variant=following); redirecting here loops.
+            is UrlRouteDecision.RedirectFeed -> spaFeed(d.targetUrl, d.surface)
+            is UrlRouteDecision.AllowAuthOrAsset -> NavigationAction.Allow(currentScript())
+            is UrlRouteDecision.UnwrapRedirect,
+            is UrlRouteDecision.ExternalUrl -> NavigationAction.Ignore
+        }
+
+    /**
+     * A page finished committing. Back/forward history navigations never reach
+     * [onMainFrameNavigation], so this keeps the mode in sync with what is actually shown.
+     */
+    fun onPageLoaded(rawUrl: String): NavigationAction =
+        when (val d = UrlPolicyRouter.classify(rawUrl)) {
+            is UrlRouteDecision.BlockSurface -> guardedFeedLoad(
+                target = d.fallbackUrl,
+                surface = d.surface,
+                notice = Notice.SURFACE_BLOCKED,
+                onLoop = { NavigationAction.Ignore },
+            )
+            is UrlRouteDecision.AllowSingleReel -> syncSingle(PlatformSurface.INSTAGRAM, d.shortcode, d.url)
+            is UrlRouteDecision.AllowSingleShort -> syncSingle(PlatformSurface.YOUTUBE, d.videoId, d.url)
             is UrlRouteDecision.AllowFeed -> {
                 mode = ClientMode.Feed(d.surface)
                 NavigationAction.Allow(currentScript())
             }
-            // Sites rewrite their own URLs (e.g. dropping ?variant=following); reloading here loops.
             is UrlRouteDecision.RedirectFeed -> {
                 mode = ClientMode.Feed(d.surface)
                 NavigationAction.Allow(currentScript())
@@ -174,6 +197,23 @@ class WebClientNavigator(private val clock: () -> Long = System::currentTimeMill
             }
         }
         mode = ClientMode.Single(surface, itemId, url)
+        return NavigationAction.Allow(currentScript())
+    }
+
+    private fun spaFeed(url: String, surface: PlatformSurface): NavigationAction {
+        val leavingSingle = mode is ClientMode.Single
+        mode = ClientMode.Feed(surface)
+        if (!leavingSingle) return NavigationAction.Allow(currentScript())
+        return guarded(url, onLoop = { NavigationAction.Allow(currentScript()) }) {
+            NavigationAction.Load(url, currentScript())
+        }
+    }
+
+    private fun syncSingle(surface: PlatformSurface, itemId: String, url: String): NavigationAction {
+        val current = mode
+        if (current !is ClientMode.Single || current.itemId != itemId) {
+            mode = ClientMode.Single(surface, itemId, url)
+        }
         return NavigationAction.Allow(currentScript())
     }
 

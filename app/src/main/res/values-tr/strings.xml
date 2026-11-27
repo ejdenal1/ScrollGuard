@@ -2,4 +2,15 @@
 <resources>
     <string name="toast_app_missing">Uygulama yüklü değil</string>
     <string name="toast_no_link">Link bulunamadı</string>
+
+    <!-- Web istemcisi -->
+    <string name="client_single_mode">Tek video</string>
+    <string name="client_feed">Akış</string>
+    <string name="client_close">Kapat</string>
+    <string name="client_ended_title">Video bitti</string>
+    <string name="client_replay">Tekrar izle</string>
+    <string name="client_go_feed">Akışa git</string>
+    <string name="notice_surface_blocked">Reels, Keşfet ve Shorts ScrollGuard\'da engelli</string>
+    <string name="notice_one_item">Bir seferde tek video — geri dönmek için Akış\'a dokun</string>
+    <string name="notice_swipe_off">Burada kaydırma kapalı</string>
 </resources>

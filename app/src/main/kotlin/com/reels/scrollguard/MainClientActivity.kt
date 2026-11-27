@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.reels.scrollguard.client.WebClientActivity
 import com.reels.scrollguard.guard.DeviceSetupHelper
 import com.reels.scrollguard.guard.GuardPreferences
 import com.reels.scrollguard.guard.GuardPromptActivity
@@ -24,7 +25,9 @@ import com.reels.scrollguard.guard.SetupActions
 import com.reels.scrollguard.guard.SetupGuardScreen
 import com.reels.scrollguard.guard.SetupStateLoader
 import com.reels.scrollguard.guard.ui.ScrollGuardTheme
+import com.reels.scrollguard.policy.LaunchUrlResolver
 import com.reels.scrollguard.policy.OfficialAppScreenClassifier
+import com.reels.scrollguard.policy.UrlPolicyRouter
 
 class MainClientActivity : ComponentActivity() {
 
@@ -58,11 +61,14 @@ class MainClientActivity : ComponentActivity() {
                         onOpenYouTubeAppLinkSettings = {
                             launchForApp(OfficialAppScreenClassifier.YOUTUBE_PACKAGE)
                         },
-                        onOpenInstagram = {},
-                        onOpenYouTube = {},
-                        onOpenPastedLink = {},
-                        onTestReelsBlock = {},
-                        onTestShortsBlock = {},
+                        onOpenInstagram = { openClient(UrlPolicyRouter.INSTAGRAM_FOLLOWING_URL) },
+                        onOpenYouTube = { openClient(UrlPolicyRouter.YOUTUBE_SUBSCRIPTIONS_URL) },
+                        onOpenPastedLink = { text ->
+                            val url = LaunchUrlResolver.fromPastedText(text)
+                            if (url == null) toast(R.string.toast_no_link) else openClient(url)
+                        },
+                        onTestReelsBlock = { openClient(TEST_REELS_URL) },
+                        onTestShortsBlock = { openClient(TEST_SHORTS_URL) },
                         onTestSuggestionPrompt = {
                             launch(GuardPromptActivity.intent(this, PromptReason.TEST))
                         },
@@ -80,6 +86,8 @@ class MainClientActivity : ComponentActivity() {
         }
     }
 
+    private fun openClient(url: String) = launch(WebClientActivity.intent(this, url))
+
     private fun launchForApp(packageName: String) {
         val installed = runCatching { packageManager.getPackageInfo(packageName, 0) }.isSuccess
         if (!installed) {
@@ -95,5 +103,11 @@ class MainClientActivity : ComponentActivity() {
 
     private fun toast(@StringRes message: Int) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private companion object {
+        // Both are blocked surfaces: the client should land on Following / Subscriptions instead.
+        const val TEST_REELS_URL = "https://www.instagram.com/reels/"
+        const val TEST_SHORTS_URL = "https://m.youtube.com/shorts"
     }
 }

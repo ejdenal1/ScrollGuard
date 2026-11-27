@@ -3,4 +3,15 @@
     <string name="app_name">ScrollGuard</string>
     <string name="toast_app_missing">App not installed</string>
     <string name="toast_no_link">No link found</string>
+
+    <!-- Web client -->
+    <string name="client_single_mode">Single video</string>
+    <string name="client_feed">Feed</string>
+    <string name="client_close">Close</string>
+    <string name="client_ended_title">Video finished</string>
+    <string name="client_replay">Replay</string>
+    <string name="client_go_feed">Go to feed</string>
+    <string name="notice_surface_blocked">Reels, Explore and Shorts are blocked in ScrollGuard</string>
+    <string name="notice_one_item">One video at a time — use Feed to go back</string>
+    <string name="notice_swipe_off">Swiping is off here</string>
 </resources>
