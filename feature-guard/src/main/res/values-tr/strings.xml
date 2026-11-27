@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">ScrollGuard Reels ve Shorts Koruması</string>
+
+    <!-- Öneri ekranı -->
+    <string name="prompt_title_instagram">Reels engellendi</string>
+    <string name="prompt_title_youtube">Shorts engellendi</string>
+    <string name="prompt_title_test">ScrollGuard Aktivite Önerisi</string>
+    <string name="prompt_subtitle">Bunun yerine şuna ne dersin?</string>
+    <string name="prompt_do_it">Yapacağım</string>
+    <string name="prompt_another">Başka öner</string>
+    <string name="prompt_close">Kapat</string>
+    <string name="minutes_format">%1$d dk</string>
+
+    <!-- Kategoriler -->
+    <string name="category_physical">Hareket</string>
+    <string name="category_learning">Öğrenme</string>
+    <string name="category_chores">Günlük işler</string>
+    <string name="category_mindfulness">Farkındalık</string>
+    <string name="category_creative">Yaratıcılık</string>
+    <string name="category_social">Sosyal</string>
+
+    <!-- Hazır aktiviteler -->
+    <string name="activity_stretch_break_title">5 Dakikalık Tüm Vücut Esnemesi</string>
+    <string name="activity_stretch_break_desc">Ayağa kalk, omuzlarını geriye doğru çevir; boynunu, arka bacaklarını ve belini esnet.</string>
+    <string name="activity_brisk_walk_outside_title">Dışarıda Tempolu Yürüyüş</string>
+    <string name="activity_brisk_walk_outside_desc">Telefonunu cebinde bırak ve temiz hava için mahallede tempolu bir yürüyüş yap.</string>
+    <string name="activity_pushup_squat_set_title">Kısa Vücut Ağırlığı Seti</string>
+    <string name="activity_pushup_squat_set_desc">Enerjini tazelemek için 15 squat ve 10 şınav (ya da duvar şınavı) yap.</string>
+    <string name="activity_read_book_pages_title">Kitaptan 10 Sayfa Oku</string>
+    <string name="activity_read_book_pages_desc">Basılı bir kitap ya da e-okuyucu al ve bildirimler olmadan odaklanarak 10 sayfa oku.</string>
+    <string name="activity_flashcards_review_title">Kartlarını veya Notlarını Tekrar Et</string>
+    <string name="activity_flashcards_review_desc">10 dakika boyunca kelimeleri, ders notlarını ya da öğrendiğin bir konuyu tekrar et.</string>
+    <string name="activity_journal_three_takeaways_title">Günün 3 Çıkarımını Yaz</string>
+    <string name="activity_journal_three_takeaways_desc">Bugün öğrendiğin, fark ettiğin ya da başarmak istediğin üç şeyi kâğıda not et.</string>
+    <string name="activity_hydrate_tidy_desk_title">Su İç ve Masanı Topla</string>
+    <string name="activity_hydrate_tidy_desk_desc">Bir bardak su iç; çalışma alanındaki bulaşıkları, kabloları ve dağınıklığı kaldır.</string>
+    <string name="activity_clear_ten_emails_title">10 Eski E-postayı Arşivle</string>
+    <string name="activity_clear_ten_emails_desc">Gelen kutunu aç ve bekleyen 10 mesajı hızlıca arşivle, sil ya da yanıtla.</string>
+    <string name="activity_quick_kitchen_reset_title">10 Dakikada Mutfak Toparlama</string>
+    <string name="activity_quick_kitchen_reset_desc">Temiz bulaşıkları yerleştir, tezgâhı sil ve bir sonraki atıştırmalığını ya da yemeğini hazırla.</string>
+    <string name="activity_box_breathing_title">Kutu Nefesi</string>
+    <string name="activity_box_breathing_desc">4 saniye nefes al, 4 saniye tut, 4 saniye ver, 4 saniye bekle; 6 sakin tur yap.</string>
+    <string name="activity_screen_free_tea_break_title">Ekransız Çay veya Kahve Molası</string>
+    <string name="activity_screen_free_tea_break_desc">Bir çay ya da kahve demle ve hiçbir ekrana bakmadan pencereden dışarıyı izleyerek iç.</string>
+    <string name="activity_posture_eye_rest_title">20-20-20 Göz ve Duruş Molası</string>
+    <string name="activity_posture_eye_rest_desc">20 saniye boyunca 6 metre uzaktaki bir şeye bak, çeneni gevşet ve dik otur.</string>
+    <string name="activity_sketch_quick_idea_title">Kâğıda Çizim veya Karalama Yap</string>
+    <string name="activity_sketch_quick_idea_desc">Bir kalem al ve 10 dakika boyunca yakındaki bir nesneyi çiz ya da fikirlerini görsel olarak dök.</string>
+    <string name="activity_write_short_note_title">Yaratıcı Bir Paragraf Yaz</string>
+    <string name="activity_write_short_note_desc">Dikkatin hiç dağılmadan bir deftere kısa bir paragraf, şiir ya da proje fikri yaz.</string>
+    <string name="activity_play_instrument_drill_title">Bir Beceri veya Enstrüman Çalış</string>
+    <string name="activity_play_instrument_drill_desc">15 dakika boyunca gam, klavye alıştırması ya da elle yapılan bir hobi üzerinde çalış.</string>
+    <string name="activity_message_a_friend_title">İçten Bir Hal Hatır Mesajı Gönder</string>
+    <string name="activity_message_a_friend_desc">Son zamanlarda konuşmadığın bir arkadaşına ya da akrabana yaz ve nasıl olduğunu sor.</string>
+    <string name="activity_call_family_member_title">Kısa Bir Sesli Arama</string>
+    <string name="activity_call_family_member_desc">Kaydırmak yerine yakın bir arkadaşını ya da akrabanı ara ve gerçek bir 10 dakikalık sohbet et.</string>
+    <string name="activity_plan_weekend_hangout_title">Yüz Yüze Bir Buluşma Planla</string>
+    <string name="activity_plan_weekend_hangout_desc">Bir gün seç ve vakit geçirmekten keyif aldığın biriyle kahve, yürüyüş ya da yemek öner.</string>
+</resources>

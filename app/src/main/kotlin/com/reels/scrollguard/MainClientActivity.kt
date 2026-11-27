@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.reels.scrollguard.guard.SetupGuardScreen
-import com.reels.scrollguard.ui.theme.ScrollGuardTheme
+import com.reels.scrollguard.guard.ui.ScrollGuardTheme
 
 class MainClientActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

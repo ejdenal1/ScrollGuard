@@ -19,8 +19,9 @@
             android:name=".GuardPromptActivity"
             android:exported="false"
             android:launchMode="singleTop"
+            android:taskAffinity=""
             android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar" />
+            android:theme="@style/Theme.ScrollGuard.Prompt" />
     </application>
 
 </manifest>

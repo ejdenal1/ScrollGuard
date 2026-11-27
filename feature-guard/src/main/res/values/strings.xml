@@ -1,4 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accessibility_service_label">ScrollGuard Reels &amp; Shorts Guard</string>
+
+    <!-- Suggestion prompt -->
+    <string name="prompt_title_instagram">Reels blocked</string>
+    <string name="prompt_title_youtube">Shorts blocked</string>
+    <string name="prompt_title_test">ScrollGuard Activity Suggestion</string>
+    <string name="prompt_subtitle">How about this instead?</string>
+    <string name="prompt_do_it">I\'ll do it</string>
+    <string name="prompt_another">Another one</string>
+    <string name="prompt_close">Close</string>
+    <string name="minutes_format">%1$d min</string>
+
+    <!-- Activity categories -->
+    <string name="category_physical">Physical</string>
+    <string name="category_learning">Learning</string>
+    <string name="category_chores">Chores</string>
+    <string name="category_mindfulness">Mindfulness</string>
+    <string name="category_creative">Creative</string>
+    <string name="category_social">Social</string>
+
+    <!-- Built-in activities (must match core-policy BuiltInActivities) -->
+    <string name="activity_stretch_break_title">5-Minute Full-Body Stretch</string>
+    <string name="activity_stretch_break_desc">Stand up, roll your shoulders back, and stretch your neck, hamstrings, and lower back.</string>
+    <string name="activity_brisk_walk_outside_title">Brisk Walk Outside</string>
+    <string name="activity_brisk_walk_outside_desc">Leave your phone in your pocket and take a brisk walk around the block for fresh air.</string>
+    <string name="activity_pushup_squat_set_title">Quick Bodyweight Set</string>
+    <string name="activity_pushup_squat_set_desc">Do 15 squats and 10 push-ups (or wall push-ups) to reset your energy.</string>
+    <string name="activity_read_book_pages_title">Read 10 Pages of a Book</string>
+    <string name="activity_read_book_pages_desc">Pick up a physical book or e-reader and read 10 focused pages without notifications.</string>
+    <string name="activity_flashcards_review_title">Review Flashcards or Notes</string>
+    <string name="activity_flashcards_review_desc">Spend 10 minutes reviewing vocabulary, study notes, or a topic you are learning.</string>
+    <string name="activity_journal_three_takeaways_title">Write 3 Daily Takeaways</string>
+    <string name="activity_journal_three_takeaways_desc">Jot down three things you learned, noticed, or want to accomplish today on paper.</string>
+    <string name="activity_hydrate_tidy_desk_title">Hydrate &amp; Tidy Your Desk</string>
+    <string name="activity_hydrate_tidy_desk_desc">Drink a full glass of water and clear dishes, cables, and clutter from your workspace.</string>
+    <string name="activity_clear_ten_emails_title">Archive 10 Old Emails</string>
+    <string name="activity_clear_ten_emails_desc">Open your inbox and archive, delete, or reply to 10 pending messages quickly.</string>
+    <string name="activity_quick_kitchen_reset_title">10-Minute Kitchen Reset</string>
+    <string name="activity_quick_kitchen_reset_desc">Put away clean dishes, wipe down the counter, and prep your next snack or meal.</string>
+    <string name="activity_box_breathing_title">Box Breathing Reset</string>
+    <string name="activity_box_breathing_desc">Inhale 4 seconds, hold 4 seconds, exhale 4 seconds, hold 4 seconds for 6 calm cycles.</string>
+    <string name="activity_screen_free_tea_break_title">Screen-Free Tea or Coffee Break</string>
+    <string name="activity_screen_free_tea_break_desc">Brew tea or coffee and enjoy it looking out a window without looking at any screen.</string>
+    <string name="activity_posture_eye_rest_title">20-20-20 Eye &amp; Posture Reset</string>
+    <string name="activity_posture_eye_rest_desc">Look at something 20 feet away for 20 seconds, relax your jaw, and sit tall.</string>
+    <string name="activity_sketch_quick_idea_title">Sketch or Doodle on Paper</string>
+    <string name="activity_sketch_quick_idea_desc">Grab a pen and spend 10 minutes sketching an object nearby or brainstorming visually.</string>
+    <string name="activity_write_short_note_title">Draft a Creative Paragraph</string>
+    <string name="activity_write_short_note_desc">Write a short paragraph, poem, or project idea in a notebook with zero distractions.</string>
+    <string name="activity_play_instrument_drill_title">Practice a Skill or Instrument</string>
+    <string name="activity_play_instrument_drill_desc">Spend 15 minutes practicing scales, typing drills, or a hands-on hobby.</string>
+    <string name="activity_message_a_friend_title">Send a Thoughtful Check-In</string>
+    <string name="activity_message_a_friend_desc">Text a friend or family member you haven\'t talked to recently and ask how they\'re doing.</string>
+    <string name="activity_call_family_member_title">Quick Voice Call</string>
+    <string name="activity_call_family_member_desc">Call a close friend or relative for a real 10-minute catch-up instead of scrolling.</string>
+    <string name="activity_plan_weekend_hangout_title">Plan an In-Person Catch-Up</string>
+    <string name="activity_plan_weekend_hangout_desc">Pick a day and suggest a coffee, walk, or dinner with someone you enjoy spending time with.</string>
 </resources>
