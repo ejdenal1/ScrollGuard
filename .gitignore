@@ -1,0 +1,33 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local machine config
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Android
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing — never commit keys or their passwords
+*.jks
+*.keystore
+keystore.properties
+
+# Test CA bundle with a private key (local instrumented tests only)
+app/src/androidTest/assets/test_ca_bundle.pem
+
+# Agent scratch space
+.superpowers/
+
+# OS
+.DS_Store
+Thumbs.db
