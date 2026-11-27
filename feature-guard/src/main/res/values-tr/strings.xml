@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accessibility_service_label">ScrollGuard Reels ve Shorts Koruması</string>
+    <string name="accessibility_service_description">Instagram ve YouTube uygulamalarında Reels ve Shorts ekranlarını algılar ve seni geri götürür. Ekran içeriği yalnızca bu cihazda okunur; hiçbir şey toplanmaz veya gönderilmez.</string>
 
     <!-- Öneri ekranı -->
     <string name="prompt_title_instagram">Reels engellendi</string>

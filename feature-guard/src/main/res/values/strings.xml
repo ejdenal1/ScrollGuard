@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accessibility_service_label">ScrollGuard Reels &amp; Shorts Guard</string>
+    <string name="accessibility_service_description">Detects the Reels and Shorts screens in the Instagram and YouTube apps and takes you back. Screen content is read only on this device; nothing is collected or sent.</string>
 
     <!-- Suggestion prompt -->
     <string name="prompt_title_instagram">Reels blocked</string>
